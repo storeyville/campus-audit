@@ -679,7 +679,7 @@ async function submitForm() {
     mime: p.data.split(";")[0].split(":")[1]
   }));
 
-  const payload = {
+  const params = new URLSearchParams({
     building:      state.building,
     location:      state.location,
     itemType:      state.itemType,
@@ -691,15 +691,13 @@ async function submitForm() {
     deptOwner:     state.deptOwner,
     notes:         state.notes,
     auditor:       state.auditor,
-    photos:        photoData,
-    photoUrl:      photoData.length ? "(see Drive folder)" : ""
-  };
+    photoUrl:      photoData.length ? "(photos attached at time of audit)" : ""
+  });
 
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      body: JSON.stringify(payload),
-      headers: { "Content-Type": "application/json" }
+    const res = await fetch(`${API_URL}?${params.toString()}`, {
+      method: "GET",
+      redirect: "follow"
     });
     const json = await res.json();
     if (json.success) {
