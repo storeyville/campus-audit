@@ -4,284 +4,185 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>WU Brand Audit</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --navy:  #1B3A6B;
-      --gold:  #CFB87C;
-      --white: #ffffff;
-      --gray1: #f5f5f5;
-      --gray2: #e0e0e0;
-      --gray3: #999;
-      --text:  #222;
-      --red:   #c0392b;
-      --green: #27ae60;
+      --navy: #1B3A6B; --gold: #CFB87C; --white: #ffffff;
+      --gray1: #f5f5f5; --gray2: #e0e0e0; --gray3: #999;
+      --text: #222; --red: #c0392b; --green: #27ae60;
+      --orange: #e67e22;
     }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--gray1);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 40px;
+      background: var(--gray1); color: var(--text);
+      min-height: 100vh; padding-bottom: 40px;
     }
-
     header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 14px 16px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      background: var(--navy); color: var(--white);
+      padding: 14px 16px 12px; position: sticky; top: 0;
+      z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    header h1 {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-    header p {
-      font-size: 12px;
-      opacity: 0.75;
-      margin-top: 2px;
-    }
-
-    .progress-bar {
-      height: 3px;
-      background: rgba(255,255,255,0.2);
-      margin-top: 10px;
-      border-radius: 2px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--gold);
-      border-radius: 2px;
-      transition: width 0.3s ease;
-    }
+    header h1 { font-size: 17px; font-weight: 700; }
+    header p { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+    .progress-bar { height: 3px; background: rgba(255,255,255,0.2); margin-top: 10px; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.3s ease; }
 
     .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
 
-    .card {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
+    .card { background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
     label .req { color: var(--red); margin-left: 2px; }
-    label .hint {
-      font-weight: 400;
-      color: var(--gray3);
-      font-size: 12px;
-      display: block;
-      margin-top: 1px;
-    }
+    label .hint { font-weight: 400; color: var(--gray3); font-size: 12px; display: block; margin-top: 1px; }
 
-    input[type="text"],
-    input[type="search"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--gray2);
-      border-radius: 8px;
-      font-size: 16px; /* prevents iOS zoom */
-      color: var(--text);
-      background: var(--white);
-      appearance: none;
-      -webkit-appearance: none;
-      outline: none;
+    input[type="text"], input[type="search"], textarea {
+      width: 100%; padding: 11px 13px;
+      border: 1.5px solid var(--gray2); border-radius: 8px;
+      font-size: 16px; color: var(--text); background: var(--white);
+      appearance: none; -webkit-appearance: none; outline: none;
       transition: border-color 0.2s;
     }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--navy);
-    }
-    textarea { resize: none; min-height: 80px; line-height: 1.5; }
+    input:focus, textarea:focus { border-color: var(--navy); }
+    textarea { resize: none; line-height: 1.5; }
 
     /* Searchable building picker */
     .search-wrapper { position: relative; }
-    .search-wrapper input { padding-right: 36px; }
     .search-clear {
-      position: absolute; right: 11px; top: 50%;
-      transform: translateY(-50%);
-      background: none; border: none;
-      font-size: 18px; color: var(--gray3);
-      cursor: pointer; padding: 4px;
-      display: none;
+      position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; font-size: 18px; color: var(--gray3);
+      cursor: pointer; padding: 4px; display: none;
     }
     .dropdown-list {
       position: absolute; top: 100%; left: 0; right: 0;
-      background: var(--white);
-      border: 1.5px solid var(--navy);
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      max-height: 220px;
-      overflow-y: auto;
-      z-index: 200;
-      display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      background: var(--white); border: 1.5px solid var(--navy);
+      border-top: none; border-radius: 0 0 8px 8px;
+      max-height: 220px; overflow-y: auto; z-index: 200;
+      display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
     }
     .dropdown-list.open { display: block; }
-    .dropdown-item {
-      padding: 11px 14px;
-      font-size: 15px;
-      cursor: pointer;
-      border-bottom: 1px solid var(--gray1);
-    }
+    .dropdown-item { padding: 11px 14px; font-size: 15px; cursor: pointer; border-bottom: 1px solid var(--gray1); }
     .dropdown-item:last-child { border-bottom: none; }
-    .dropdown-item:active, .dropdown-item.highlighted { background: var(--gray1); }
-    .dropdown-item mark {
-      background: #fff3cd;
-      border-radius: 2px;
-      font-style: normal;
-    }
-    .no-results {
-      padding: 12px 14px;
-      color: var(--gray3);
-      font-size: 14px;
-    }
+    .dropdown-item:active { background: var(--gray1); }
+    .dropdown-item mark { background: #fff3cd; border-radius: 2px; font-style: normal; }
+    .no-results { padding: 12px 14px; color: var(--gray3); font-size: 14px; }
 
     /* Pill selectors */
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill {
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1.5px solid var(--gray2);
-      font-size: 14px;
-      cursor: pointer;
-      background: var(--white);
-      transition: all 0.15s;
-      user-select: none;
-      -webkit-user-select: none;
+      padding: 8px 14px; border-radius: 20px; border: 1.5px solid var(--gray2);
+      font-size: 14px; cursor: pointer; background: var(--white);
+      transition: all 0.15s; user-select: none; -webkit-user-select: none;
     }
-    .pill.selected {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: var(--white);
-      font-weight: 600;
+    .pill.selected { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 600; }
+    .pill.standard.selected { background: var(--green); border-color: var(--green); }
+    .pill.exception.selected { background: var(--red); border-color: var(--red); }
+
+    /* Notes hint box */
+    .notes-hint {
+      background: #f0f4ff; border-left: 3px solid var(--navy);
+      border-radius: 0 8px 8px 0; padding: 10px 12px;
+      margin-bottom: 10px; font-size: 12px; color: #444; line-height: 1.6;
     }
-    .pill.priority-high.selected   { background: #c0392b; border-color: #c0392b; }
-    .pill.priority-medium.selected { background: #e67e22; border-color: #e67e22; }
-    .pill.priority-low.selected    { background: #27ae60; border-color: #27ae60; }
-    .pill.priority-monitor.selected{ background: #7f8c8d; border-color: #7f8c8d; }
+    .notes-hint strong { color: var(--navy); display: block; margin-bottom: 4px; }
 
     /* Photo */
     .photo-area {
-      border: 2px dashed var(--gray2);
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      border: 2px dashed var(--gray2); border-radius: 10px;
+      padding: 20px; text-align: center; cursor: pointer;
       position: relative;
     }
-    .photo-area:active { border-color: var(--navy); }
     .photo-area input[type="file"] {
-      position: absolute; inset: 0;
-      opacity: 0; cursor: pointer;
+      position: absolute; inset: 0; opacity: 0; cursor: pointer;
       width: 100%; height: 100%;
     }
     .photo-icon { font-size: 36px; margin-bottom: 6px; }
     .photo-area p { font-size: 14px; color: var(--gray3); }
-    .photo-previews {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
-    }
-    .photo-thumb {
-      width: 80px; height: 80px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid var(--gray2);
-    }
+    .photo-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .photo-thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gray2); }
     .thumb-wrap { position: relative; }
     .thumb-remove {
       position: absolute; top: -6px; right: -6px;
-      background: var(--red); color: white;
-      border: none; border-radius: 50%;
-      width: 20px; height: 20px;
-      font-size: 12px; cursor: pointer;
+      background: var(--red); color: white; border: none; border-radius: 50%;
+      width: 20px; height: 20px; font-size: 12px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Navigation */
-    .nav-row {
-      display: flex; gap: 10px; margin-top: 6px;
+    /* Entry type toggle — big buttons */
+    .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .type-btn {
+      padding: 16px 10px; border-radius: 12px; border: 2px solid var(--gray2);
+      background: var(--white); cursor: pointer; text-align: center;
+      transition: all 0.15s; user-select: none;
     }
-    .btn {
-      flex: 1; padding: 14px;
-      border-radius: 10px; border: none;
-      font-size: 16px; font-weight: 600;
-      cursor: pointer; transition: opacity 0.15s;
-    }
+    .type-btn .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+    .type-btn .label { font-size: 14px; font-weight: 700; color: var(--text); display: block; }
+    .type-btn .sub { font-size: 11px; color: var(--gray3); display: block; margin-top: 3px; line-height: 1.4; }
+    .type-btn.selected-standard { background: #e8f5e9; border-color: var(--green); }
+    .type-btn.selected-standard .label { color: var(--green); }
+    .type-btn.selected-exception { background: #fdecea; border-color: var(--red); }
+    .type-btn.selected-exception .label { color: var(--red); }
+
+    /* Nav */
+    .nav-row { display: flex; gap: 10px; margin-top: 6px; }
+    .btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; }
     .btn:active { opacity: 0.8; }
     .btn-primary { background: var(--navy); color: var(--white); }
     .btn-secondary { background: var(--gray2); color: var(--text); }
     .btn-success { background: var(--green); color: var(--white); }
     .btn-full { flex: none; width: 100%; }
 
-    /* Step indicator */
-    .step-label {
-      font-size: 12px; color: var(--gray3);
-      text-align: center; margin-bottom: 10px;
+    .step-label { font-size: 12px; color: var(--gray3); text-align: center; margin-bottom: 10px; }
+
+    /* Review card */
+    .review-card { font-size: 13px; color: var(--gray3); line-height: 1.7; }
+    .review-card strong { color: var(--navy); }
+    .review-type-badge {
+      display: inline-block; padding: 2px 10px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; margin-left: 6px;
     }
+    .badge-standard { background: #e8f5e9; color: var(--green); }
+    .badge-exception { background: #fdecea; color: var(--red); }
 
     /* Toast */
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: #333; color: white;
-      padding: 12px 20px; border-radius: 24px;
-      font-size: 14px; z-index: 999;
-      opacity: 0; transition: opacity 0.3s;
-      white-space: nowrap;
-      pointer-events: none;
+      background: #333; color: white; padding: 12px 20px; border-radius: 24px;
+      font-size: 14px; z-index: 999; opacity: 0; transition: opacity 0.3s;
+      white-space: nowrap; pointer-events: none;
     }
     .toast.show { opacity: 1; }
 
-    /* Success screen */
     .success-icon { font-size: 64px; text-align: center; margin: 20px 0 10px; }
     .success-msg { text-align: center; font-size: 18px; font-weight: 700; color: var(--navy); }
     .success-sub { text-align: center; font-size: 14px; color: var(--gray3); margin-top: 6px; }
 
-    /* Spinner */
     .spinner {
       display: inline-block; width: 18px; height: 18px;
-      border: 2px solid rgba(255,255,255,0.4);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
+      border: 2px solid rgba(255,255,255,0.4); border-top-color: white;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
       vertical-align: middle; margin-right: 8px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .field-error {
-      color: var(--red); font-size: 12px; margin-top: 4px; display: none;
-    }
+    .field-error { color: var(--red); font-size: 12px; margin-top: 4px; display: none; }
     .field-error.show { display: block; }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
 
 <header>
   <h1>WU Campus Brand Audit</h1>
-  <p id="screen-label">Location</p>
-  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:20%"></div></div>
+  <p id="screen-label">Location & Type</p>
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:25%"></div></div>
 </header>
 
-<!-- SCREEN 1: Location -->
+<!-- SCREEN 1: Building + Item Type + Entry Type -->
 <div class="screen active" id="screen-1">
-  <div class="step-label">Step 1 of 5</div>
+  <div class="step-label">Step 1 of 3</div>
 
   <div class="card">
     <label>Building <span class="req">*</span></label>
@@ -295,16 +196,28 @@
   </div>
 
   <div class="card">
-    <label>Specific Location <span class="req">*</span>
-      <span class="hint">e.g. Main entrance lobby, 2nd floor hallway, East exterior wall</span>
-    </label>
-    <input type="text" id="location" placeholder="Describe where this item is">
-    <div class="field-error" id="location-error">Please enter a location.</div>
+    <label>Item Type <span class="req">*</span></label>
+    <div class="pills" id="pills-type"></div>
+    <div class="field-error" id="type-error">Please select an item type.</div>
   </div>
 
   <div class="card">
-    <label>Your Name <span class="hint">Optional — useful if others are also auditing</span></label>
-    <input type="text" id="auditor" placeholder="First name or initials">
+    <label>Entry Type <span class="req">*</span>
+      <span class="hint">Is this a typical example, or something that stands out?</span>
+    </label>
+    <div class="type-toggle">
+      <div class="type-btn" id="btn-standard" onclick="selectEntryType('standard')">
+        <span class="emoji">✅</span>
+        <span class="label">Standard</span>
+        <span class="sub">Typical for this building — log once for this item type</span>
+      </div>
+      <div class="type-btn" id="btn-exception" onclick="selectEntryType('exception')">
+        <span class="emoji">⚠️</span>
+        <span class="label">Exception</span>
+        <span class="sub">Damaged, missing, wrong branding, or otherwise notable</span>
+      </div>
+    </div>
+    <div class="field-error" id="entry-type-error">Please select an entry type.</div>
   </div>
 
   <div class="nav-row">
@@ -312,131 +225,77 @@
   </div>
 </div>
 
-<!-- SCREEN 2: Item -->
+<!-- SCREEN 2: Notes + Photo -->
 <div class="screen" id="screen-2">
-  <div class="step-label">Step 2 of 5</div>
+  <div class="step-label">Step 2 of 3</div>
 
-  <div class="card">
-    <label>Item Type <span class="req">*</span></label>
-    <div class="pills" id="pills-type"></div>
-    <div class="field-error" id="type-error">Please select an item type.</div>
-  </div>
-
-  <div class="card">
-    <label>Description <span class="req">*</span>
-      <span class="hint">What does it say? What does it look like?</span>
+  <!-- Exception only: location detail -->
+  <div class="card" id="location-card" style="display:none;">
+    <label>Specific Location
+      <span class="hint">Where exactly is this exception? e.g. 2nd floor hallway, east entrance</span>
     </label>
-    <textarea id="description" placeholder="Brief description…" rows="3"></textarea>
-    <div class="field-error" id="description-error">Please enter a description.</div>
+    <input type="text" id="location" placeholder="Where is this item?">
   </div>
 
   <div class="card">
-    <label>Department / Owner <span class="hint">Optional — e.g. Athletics, Student Affairs</span></label>
-    <input type="text" id="dept-owner" placeholder="If known">
+    <label>Notes
+      <span class="hint" id="notes-hint-label">Optional but helpful</span>
+    </label>
+    <div class="notes-hint" id="notes-hint-box"></div>
+    <textarea id="notes" rows="4" placeholder=""></textarea>
+  </div>
+
+  <div class="card">
+    <label>Photo <span class="hint">Recommended — tap to shoot or choose from library</span></label>
+    <div class="photo-area" id="photo-area">
+      <input type="file" id="photo-input" accept="image/*" multiple capture="environment" onchange="handlePhotos(this)">
+      <div class="photo-icon">📷</div>
+      <p>Tap to take a photo</p>
+    </div>
+    <div class="photo-previews" id="photo-previews"></div>
+  </div>
+
+  <div class="card" style="background:var(--gray1);border:1px solid var(--gray2);">
+    <label>Your Name <span class="hint">Optional</span></label>
+    <input type="text" id="auditor" placeholder="First name or initials">
   </div>
 
   <div class="nav-row">
     <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
-    <button class="btn btn-primary" onclick="goTo(3)">Next →</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Review →</button>
   </div>
 </div>
 
-<!-- SCREEN 3: Condition & Brand -->
+<!-- SCREEN 3: Review + Submit -->
 <div class="screen" id="screen-3">
-  <div class="step-label">Step 3 of 5</div>
+  <div class="step-label">Step 3 of 3</div>
 
   <div class="card">
-    <label>Physical Condition <span class="req">*</span></label>
-    <div class="pills" id="pills-condition"></div>
-    <div class="field-error" id="condition-error">Please select a condition.</div>
-  </div>
-
-  <div class="card">
-    <label>Brand Status <span class="req">*</span></label>
-    <div class="pills" id="pills-brand-status"></div>
-    <div class="field-error" id="brand-status-error">Please select a brand status.</div>
-  </div>
-
-  <div class="card">
-    <label>Branding Issue <span class="req">*</span></label>
-    <div class="pills" id="pills-branding-issue"></div>
-    <div class="field-error" id="branding-issue-error">Please select an option.</div>
+    <div class="review-card">
+      <strong>Building</strong><br>
+      <span id="review-building">—</span><br><br>
+      <strong>Item Type</strong><br>
+      <span id="review-type">—</span>
+      <span class="review-type-badge" id="review-entry-badge"></span><br><br>
+      <strong>Notes</strong><br>
+      <span id="review-notes" style="font-style:italic;">—</span>
+    </div>
   </div>
 
   <div class="nav-row">
     <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
-    <button class="btn btn-primary" onclick="goTo(4)">Next →</button>
-  </div>
-</div>
-
-<!-- SCREEN 4: Priority & Notes -->
-<div class="screen" id="screen-4">
-  <div class="step-label">Step 4 of 5</div>
-
-  <div class="card">
-    <label>Priority <span class="req">*</span></label>
-    <div class="pills" id="pills-priority"></div>
-    <div class="field-error" id="priority-error">Please select a priority.</div>
-  </div>
-
-  <div class="card">
-    <label>Notes / Opportunities
-      <span class="hint">Accessibility issues, missing signage, duplication, visitor experience observations</span>
-    </label>
-    <textarea id="notes" placeholder="Anything else worth capturing…" rows="4"></textarea>
-  </div>
-
-  <div class="nav-row">
-    <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
-    <button class="btn btn-primary" onclick="goTo(5)">Next →</button>
-  </div>
-</div>
-
-<!-- SCREEN 5: Photo & Submit -->
-<div class="screen" id="screen-5">
-  <div class="step-label">Step 5 of 5</div>
-
-  <div class="card">
-    <label>Photo <span class="hint">Optional but recommended — up to 3 images</span></label>
-    <div class="photo-area" id="photo-area">
-      <input type="file" id="photo-input" accept="image/*" multiple capture="environment"
-             onchange="handlePhotos(this)">
-      <div class="photo-icon">📷</div>
-      <p>Tap to take a photo or choose from library</p>
-    </div>
-    <div class="photo-previews" id="photo-previews"></div>
-    <p style="font-size:12px;color:var(--gray3);margin-top:8px;">
-      Photos are uploaded to Google Drive and linked in the sheet.
-    </p>
-  </div>
-
-  <div class="card" style="background:var(--gray1);border:1.5px solid var(--gray2);">
-    <div style="font-size:13px;color:var(--gray3);line-height:1.6;">
-      <strong style="color:var(--navy);">Review</strong><br>
-      <span id="review-building">—</span> · <span id="review-location">—</span><br>
-      <span id="review-type">—</span> · <span id="review-condition">—</span><br>
-      <span id="review-priority" style="font-weight:600;">—</span>
-    </div>
-  </div>
-
-  <div class="nav-row">
-    <button class="btn btn-secondary" onclick="goTo(4)">← Back</button>
     <button class="btn btn-success" id="submit-btn" onclick="submitForm()">Submit Entry</button>
   </div>
 </div>
 
-<!-- SCREEN 6: Success -->
-<div class="screen" id="screen-6">
+<!-- SCREEN 4: Success -->
+<div class="screen" id="screen-4">
   <div class="success-icon">✅</div>
   <div class="success-msg">Entry logged!</div>
-  <div class="success-sub" id="success-detail">Added to the audit sheet.</div>
+  <div class="success-sub" id="success-detail"></div>
   <br>
-  <button class="btn btn-primary btn-full" onclick="resetForm()" style="margin-top:8px;">
-    + Log Another Item
-  </button>
-  <button class="btn btn-secondary btn-full" onclick="window.open('https://docs.google.com/spreadsheets/d/15M3C-tOyvQpszMQia1kfmK_sS4avjXRgPSNDpzecciQ/edit','_blank')" style="margin-top:10px;">
-    View Sheet
-  </button>
+  <button class="btn btn-primary btn-full" onclick="resetForm()" style="margin-top:8px;">+ Log Another Item</button>
+  <button class="btn btn-secondary btn-full" onclick="window.open('https://docs.google.com/spreadsheets/d/15ipljmF9eJcfrDvnxkoxfeuLBpvGEQVRILeA8tNkuzU/edit','_blank')" style="margin-top:10px;">View Sheet</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -479,53 +338,48 @@ const ITEM_TYPES = [
   "Event Signage (semi-permanent)","Other"
 ];
 
-const CONDITIONS   = ["Good","Fair","Poor","Missing","Unknown"];
-const BRAND_STATUS = ["Current","Functional but outdated","Needs replacement","Needs additional review"];
-const BRAND_ISSUES = [
-  "No Issue","N/A",
-  "Yes – Wrong Logo","Yes – Wrong Colors",
-  "Yes – Wrong Typography","Yes – Wrong Name/Convention",
-  "Yes – Outdated Overall"
-];
-const PRIORITIES   = ["High","Medium","Low","Monitor"];
-
-// State
-let state = {
-  building: "", location: "", auditor: "",
-  itemType: "", description: "", deptOwner: "",
-  condition: "", brandStatus: "", brandingIssue: "",
-  priority: "", notes: "",
-  photos: []
+const NOTES_HINTS = {
+  standard: {
+    default: "Good things to note: approximate quantity, general condition, any branding observations.\nExample: \"~12 office signs throughout, consistent, current logo, good condition.\"",
+    "Building ID Sign": "Example: \"Main building ID sign at primary entrance, current logo and typography, good condition.\"",
+    "Office / Suite Sign": "Example: \"~20 office signs throughout building, consistent style, current branding, good condition.\"",
+    "Wayfinding / Directional": "Example: \"Wayfinding signs at each floor landing, consistent, readable, current branding.\"",
+    "Digital Display / TV": "Example: \"2 TVs in lobby showing current content, good condition, properly branded.\"",
+    "Banner / Flag": "Example: \"3 exterior banners on building face, current campaign, good condition.\"",
+  },
+  exception: {
+    default: "Describe what's wrong and where exactly it is.\nExample: \"Faded sign, old logo, east hallway near Room 212.\"",
+    "Building ID Sign": "Example: \"Old logo on south entrance sign, faded and peeling, needs replacement.\"",
+    "Office / Suite Sign": "Example: \"Missing sign on Room 114 door, suite 200 has outdated department name.\"",
+    "Wayfinding / Directional": "Example: \"Arrow pointing wrong direction at 2nd floor elevator, confusing for visitors.\"",
+    "Digital Display / TV": "Example: \"TV in main lobby showing Windows desktop, not running branded content.\"",
+    "Banner / Flag": "Example: \"Torn banner on east wall, outdated event, should be removed.\"",
+  }
 };
 
+let state = {
+  building: "", itemType: "", entryType: "",
+  location: "", notes: "", auditor: "", photos: []
+};
 let currentScreen = 1;
-const TOTAL = 5;
 
 // ── Building search ──────────────────────────────────────────────────────────
-const searchInput  = document.getElementById("building-search");
-const searchClear  = document.getElementById("search-clear");
-const dropdown     = document.getElementById("building-dropdown");
-const buildingVal  = document.getElementById("building-value");
+const searchInput = document.getElementById("building-search");
+const searchClear = document.getElementById("search-clear");
+const dropdown    = document.getElementById("building-dropdown");
+const buildingVal = document.getElementById("building-value");
 
 searchInput.addEventListener("input", () => {
   const q = searchInput.value.trim().toLowerCase();
   searchClear.style.display = q ? "flex" : "none";
   if (!q) { dropdown.classList.remove("open"); buildingVal.value = ""; return; }
   const matches = BUILDINGS.filter(b => b.toLowerCase().includes(q));
-  if (!matches.length) {
-    dropdown.innerHTML = `<div class="no-results">No buildings found</div>`;
-  } else {
-    dropdown.innerHTML = matches.map(b => {
-      const hi = b.replace(new RegExp(`(${q})`, "gi"), "<mark>$1</mark>");
-      return `<div class="dropdown-item" onclick="selectBuilding('${b.replace(/'/g,"\\'")}')">` + hi + `</div>`;
-    }).join("");
-  }
+  dropdown.innerHTML = matches.length
+    ? matches.map(b => `<div class="dropdown-item" onclick="selectBuilding('${b.replace(/'/g,"\\'")}')">` + b.replace(new RegExp(`(${q})`, "gi"), "<mark>$1</mark>") + `</div>`).join("")
+    : `<div class="no-results">No buildings found</div>`;
   dropdown.classList.add("open");
 });
-
-searchInput.addEventListener("blur", () => {
-  setTimeout(() => dropdown.classList.remove("open"), 200);
-});
+searchInput.addEventListener("blur", () => setTimeout(() => dropdown.classList.remove("open"), 200));
 
 function selectBuilding(name) {
   buildingVal.value = name;
@@ -534,226 +388,166 @@ function selectBuilding(name) {
   dropdown.classList.remove("open");
   document.getElementById("building-error").classList.remove("show");
 }
-
 function clearBuildingSearch() {
-  searchInput.value = "";
-  buildingVal.value = "";
-  searchClear.style.display = "none";
-  dropdown.classList.remove("open");
+  searchInput.value = ""; buildingVal.value = "";
+  searchClear.style.display = "none"; dropdown.classList.remove("open");
   searchInput.focus();
 }
 
-// ── Pill builder ─────────────────────────────────────────────────────────────
-function buildPills(containerId, items, stateKey, extraClass) {
-  const el = document.getElementById(containerId);
-  el.innerHTML = items.map(item => {
-    const cls = extraClass ? ` ${extraClass}-${item.toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"")}` : "";
-    return `<div class="pill${cls}" data-value="${item}" onclick="selectPill('${containerId}','${stateKey}',this)">${item}</div>`;
-  }).join("");
-}
+// ── Item type pills ──────────────────────────────────────────────────────────
+const pillContainer = document.getElementById("pills-type");
+pillContainer.innerHTML = ITEM_TYPES.map(t =>
+  `<div class="pill" data-value="${t}" onclick="selectType(this)">${t}</div>`
+).join("");
 
-function selectPill(containerId, stateKey, el) {
-  document.querySelectorAll(`#${containerId} .pill`).forEach(p => p.classList.remove("selected"));
+function selectType(el) {
+  document.querySelectorAll("#pills-type .pill").forEach(p => p.classList.remove("selected"));
   el.classList.add("selected");
-  state[stateKey] = el.dataset.value;
-  const errId = containerId.replace("pills-","").replace(/-([a-z])/g, (_,c) => c.toUpperCase()) + "-error";
-  const errEl = document.getElementById(errId.charAt(0).toLowerCase() + errId.slice(1));
-  if (errEl) errEl.classList.remove("show");
+  state.itemType = el.dataset.value;
+  document.getElementById("type-error").classList.remove("show");
+  updateNotesHint();
 }
 
-buildPills("pills-type",          ITEM_TYPES,   "itemType");
-buildPills("pills-condition",     CONDITIONS,   "condition");
-buildPills("pills-brand-status",  BRAND_STATUS, "brandStatus");
-buildPills("pills-branding-issue",BRAND_ISSUES, "brandingIssue");
-buildPills("pills-priority",      PRIORITIES,   "priority", "priority");
+// ── Entry type ───────────────────────────────────────────────────────────────
+function selectEntryType(type) {
+  state.entryType = type;
+  document.getElementById("btn-standard").className = "type-btn" + (type === "standard" ? " selected-standard" : "");
+  document.getElementById("btn-exception").className = "type-btn" + (type === "exception" ? " selected-exception" : "");
+  document.getElementById("entry-type-error").classList.remove("show");
+  updateNotesHint();
+}
+
+function updateNotesHint() {
+  if (!state.entryType) return;
+  const hints = NOTES_HINTS[state.entryType];
+  const hint = hints[state.itemType] || hints.default;
+  document.getElementById("notes-hint-box").innerHTML = `<strong>What to include in notes:</strong>${hint.replace(/\n/g, "<br>")}`;
+  document.getElementById("notes-hint-label").textContent = state.entryType === "exception" ? "Describe what's wrong and where" : "Optional but helpful";
+  document.getElementById("location-card").style.display = state.entryType === "exception" ? "block" : "none";
+}
 
 // ── Photos ───────────────────────────────────────────────────────────────────
 function handlePhotos(input) {
-  const files = Array.from(input.files).slice(0, 3 - state.photos.length);
-  files.forEach(file => {
+  Array.from(input.files).slice(0, 3 - state.photos.length).forEach(file => {
     if (state.photos.length >= 3) return;
     const reader = new FileReader();
-    reader.onload = e => {
-      state.photos.push({ name: file.name, data: e.target.result, file });
-      renderPreviews();
-    };
+    reader.onload = e => { state.photos.push({ name: file.name, data: e.target.result }); renderPreviews(); };
     reader.readAsDataURL(file);
   });
 }
-
 function renderPreviews() {
-  const el = document.getElementById("photo-previews");
-  el.innerHTML = state.photos.map((p, i) => `
-    <div class="thumb-wrap">
-      <img class="photo-thumb" src="${p.data}">
-      <button class="thumb-remove" onclick="removePhoto(${i})">×</button>
-    </div>`).join("");
+  document.getElementById("photo-previews").innerHTML = state.photos.map((p, i) =>
+    `<div class="thumb-wrap"><img class="photo-thumb" src="${p.data}"><button class="thumb-remove" onclick="removePhoto(${i})">×</button></div>`
+  ).join("");
   document.getElementById("photo-area").style.display = state.photos.length >= 3 ? "none" : "block";
 }
-
-function removePhoto(i) {
-  state.photos.splice(i, 1);
-  renderPreviews();
-  document.getElementById("photo-area").style.display = "block";
-}
+function removePhoto(i) { state.photos.splice(i, 1); renderPreviews(); document.getElementById("photo-area").style.display = "block"; }
 
 // ── Navigation ───────────────────────────────────────────────────────────────
-const SCREEN_LABELS = ["","Location","Item Details","Condition & Brand","Priority & Notes","Photo & Submit"];
-const PROGRESS = [0, 20, 40, 60, 80, 100];
+const LABELS = ["","Location & Type","Notes & Photo","Review"];
+const PROG   = [0, 25, 60, 90, 100];
 
 function goTo(n) {
   if (n > currentScreen && !validate(currentScreen)) return;
-
-  // Save text fields on leaving screen
-  if (currentScreen === 1) {
-    state.building  = buildingVal.value;
-    state.location  = document.getElementById("location").value.trim();
-    state.auditor   = document.getElementById("auditor").value.trim();
-  }
   if (currentScreen === 2) {
-    state.description = document.getElementById("description").value.trim();
-    state.deptOwner   = document.getElementById("dept-owner").value.trim();
+    state.location = document.getElementById("location").value.trim();
+    state.notes    = document.getElementById("notes").value.trim();
+    state.auditor  = document.getElementById("auditor").value.trim();
   }
-  if (currentScreen === 4) {
-    state.notes = document.getElementById("notes").value.trim();
-  }
-
   document.getElementById(`screen-${currentScreen}`).classList.remove("active");
   currentScreen = n;
   document.getElementById(`screen-${n}`).classList.add("active");
-  document.getElementById("screen-label").textContent = SCREEN_LABELS[n] || "";
-  document.getElementById("progress").style.width = PROGRESS[n] + "%";
+  document.getElementById("screen-label").textContent = LABELS[n] || "";
+  document.getElementById("progress").style.width = PROG[n] + "%";
   window.scrollTo(0, 0);
-
-  if (n === 5) updateReview();
+  if (n === 3) updateReview();
 }
 
 function validate(screen) {
   let ok = true;
   if (screen === 1) {
     if (!buildingVal.value) { document.getElementById("building-error").classList.add("show"); ok = false; }
-    if (!document.getElementById("location").value.trim()) { document.getElementById("location-error").classList.add("show"); ok = false; }
-  }
-  if (screen === 2) {
-    if (!state.itemType) { document.getElementById("type-error").classList.add("show"); ok = false; }
-    if (!document.getElementById("description").value.trim()) { document.getElementById("description-error").classList.add("show"); ok = false; }
-  }
-  if (screen === 3) {
-    if (!state.condition)     { document.getElementById("condition-error").classList.add("show"); ok = false; }
-    if (!state.brandStatus)   { document.getElementById("brand-status-error").classList.add("show"); ok = false; }
-    if (!state.brandingIssue) { document.getElementById("branding-issue-error").classList.add("show"); ok = false; }
-  }
-  if (screen === 4) {
-    if (!state.priority) { document.getElementById("priority-error").classList.add("show"); ok = false; }
+    if (!state.itemType)    { document.getElementById("type-error").classList.add("show"); ok = false; }
+    if (!state.entryType)   { document.getElementById("entry-type-error").classList.add("show"); ok = false; }
   }
   if (!ok) showToast("Please complete required fields");
   return ok;
 }
 
 function updateReview() {
-  document.getElementById("review-building").textContent   = state.building  || "—";
-  document.getElementById("review-location").textContent   = state.location  || "—";
-  document.getElementById("review-type").textContent       = state.itemType  || "—";
-  document.getElementById("review-condition").textContent  = state.condition || "—";
-  document.getElementById("review-priority").textContent   = state.priority  ? "Priority: " + state.priority : "—";
+  document.getElementById("review-building").textContent = buildingVal.value || "—";
+  document.getElementById("review-type").textContent = state.itemType || "—";
+  document.getElementById("review-notes").textContent = document.getElementById("notes").value.trim() || "(no notes)";
+  const badge = document.getElementById("review-entry-badge");
+  badge.textContent = state.entryType === "standard" ? "Standard" : "Exception";
+  badge.className = "review-type-badge " + (state.entryType === "standard" ? "badge-standard" : "badge-exception");
 }
 
 // ── Submit ───────────────────────────────────────────────────────────────────
 async function submitForm() {
-  // Collect final fields
-  state.building    = buildingVal.value;
-  state.location    = document.getElementById("location").value.trim();
-  state.auditor     = document.getElementById("auditor").value.trim();
-  state.description = document.getElementById("description").value.trim();
-  state.deptOwner   = document.getElementById("dept-owner").value.trim();
-  state.notes       = document.getElementById("notes").value.trim();
+  state.location = document.getElementById("location").value.trim();
+  state.notes    = document.getElementById("notes").value.trim();
+  state.auditor  = document.getElementById("auditor").value.trim();
 
   const btn = document.getElementById("submit-btn");
   btn.innerHTML = '<span class="spinner"></span>Submitting…';
   btn.disabled = true;
 
-  // Convert photos to base64 strings for the API
-  const photoData = state.photos.map(p => ({
-    name: p.name,
-    data: p.data.split(",")[1], // strip data URL prefix
-    mime: p.data.split(";")[0].split(":")[1]
-  }));
-
   const params = new URLSearchParams({
-    building:      state.building,
-    location:      state.location,
-    itemType:      state.itemType,
-    description:   state.description,
-    condition:     state.condition,
-    brandStatus:   state.brandStatus,
-    brandingIssue: state.brandingIssue,
-    priority:      state.priority,
-    deptOwner:     state.deptOwner,
-    notes:         state.notes,
-    auditor:       state.auditor,
-    photoUrl:      photoData.length ? "(photos attached at time of audit)" : ""
+    building:     buildingVal.value,
+    location:     state.location,
+    itemType:     state.itemType,
+    description:  state.entryType === "standard" ? "Standard entry" : "Exception",
+    condition:    "",
+    brandStatus:  "",
+    brandingIssue: "",
+    priority:     state.entryType === "exception" ? "High" : "",
+    deptOwner:    "",
+    notes:        `[${state.entryType.toUpperCase()}] ${state.notes}`,
+    auditor:      state.auditor,
+    photoUrl:     state.photos.length ? "(photos taken)" : ""
   });
 
   try {
-    const res = await fetch(`${API_URL}?${params.toString()}`, {
-      method: "GET",
-      redirect: "follow"
-    });
+    const res = await fetch(`${API_URL}?${params.toString()}`, { method: "GET", redirect: "follow" });
     const json = await res.json();
     if (json.success) {
-      document.getElementById("success-detail").textContent =
-        `Row ${json.row - 3} added · ${state.building}`;
-      goTo(6);
+      document.getElementById("success-detail").textContent = `${buildingVal.value} · ${state.itemType} · ${state.entryType}`;
+      goTo(4);
       document.getElementById("progress").style.width = "100%";
       document.getElementById("screen-label").textContent = "Done";
-    } else {
-      throw new Error(json.error || "Unknown error");
-    }
+    } else throw new Error(json.error);
   } catch(err) {
     showToast("Submission failed — check your connection");
-    console.error(err);
-    btn.innerHTML = "Submit Entry";
-    btn.disabled = false;
+    btn.innerHTML = "Submit Entry"; btn.disabled = false;
   }
 }
 
 // ── Reset ────────────────────────────────────────────────────────────────────
 function resetForm() {
-  state = { building:"", location:"", auditor: document.getElementById("auditor")?.value || "",
-            itemType:"", description:"", deptOwner:"",
-            condition:"", brandStatus:"", brandingIssue:"",
-            priority:"", notes:"", photos:[] };
-
-  // Clear inputs
+  const savedAuditor = document.getElementById("auditor").value;
+  state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor: savedAuditor, photos:[] };
   searchInput.value = ""; buildingVal.value = "";
   searchClear.style.display = "none";
-  ["location","description","dept-owner","notes"].forEach(id => {
-    const el = document.getElementById(id); if(el) el.value = "";
-  });
-
-  // Unselect all pills
+  document.getElementById("location").value = "";
+  document.getElementById("notes").value = "";
   document.querySelectorAll(".pill").forEach(p => p.classList.remove("selected"));
-
-  // Clear photos
+  document.getElementById("btn-standard").className = "type-btn";
+  document.getElementById("btn-exception").className = "type-btn";
+  document.getElementById("notes-hint-box").innerHTML = "";
+  document.getElementById("location-card").style.display = "none";
   document.getElementById("photo-previews").innerHTML = "";
   document.getElementById("photo-area").style.display = "block";
   document.getElementById("photo-input").value = "";
-
-  // Clear errors
   document.querySelectorAll(".field-error").forEach(e => e.classList.remove("show"));
-
-  // Reset submit button
   const btn = document.getElementById("submit-btn");
   btn.innerHTML = "Submit Entry"; btn.disabled = false;
-
   goTo(1);
 }
 
-// ── Toast ────────────────────────────────────────────────────────────────────
 function showToast(msg) {
   const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
+  t.textContent = msg; t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 2800);
 }
 </script>
