@@ -147,14 +147,19 @@
     <textarea id="notes" rows="4" placeholder=""></textarea>
   </div>
   <div class="card">
-    <label>Photo <span class="hint">Up to 3 — uploaded directly to Google Drive</span></label>
-    <div class="photo-area" id="photo-area">
-      <input type="file" id="photo-input" accept="image/*" multiple capture="environment" onchange="handlePhotos(this)">
-      <div class="photo-icon">📷</div>
-      <p>Tap to take a photo or choose from library</p>
+    <label>Photo</label>
+    <div class="type-toggle">
+      <div class="type-btn" id="btn-photo-yes" onclick="selectPhoto('yes')">
+        <span class="emoji">📷</span>
+        <span class="label">Photo taken</span>
+        <span class="sub">Shot with camera app — upload to Drive later</span>
+      </div>
+      <div class="type-btn" id="btn-photo-no" onclick="selectPhoto('no')">
+        <span class="emoji">🚫</span>
+        <span class="label">No photo needed</span>
+        <span class="sub">No visual reference required</span>
+      </div>
     </div>
-    <div class="photo-previews" id="photo-previews"></div>
-    <div class="upload-status" id="upload-status"></div>
   </div>
   <div class="card" style="background:var(--gray1);border:1px solid var(--gray2);">
     <label>Your Name <span class="hint">Optional</span></label>
@@ -175,7 +180,7 @@
       <strong>Item Type</strong><br>
       <span id="review-type">—</span>
       <span class="review-type-badge" id="review-entry-badge"></span><br><br>
-      <strong>Photos</strong><br><span id="review-photos">None</span><br><br>
+      <strong>Photo</strong><br><span id="review-photos">—</span><br><br>
       <strong>Notes</strong><br><span id="review-notes" style="font-style:italic;">—</span>
     </div>
   </div>
@@ -221,7 +226,7 @@ const NOTES_HINTS = {
   }
 };
 
-let state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor:"", photos:[] };
+let state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor:"", photoTaken:"" };
 let currentScreen = 1;
 
 // Building search
@@ -280,28 +285,10 @@ function updateNotesHint() {
   document.getElementById("location-card").style.display = state.entryType === "exception" ? "block" : "none";
 }
 
-// Photos — stored as base64
-function handlePhotos(input) {
-  Array.from(input.files).slice(0, 3 - state.photos.length).forEach(file => {
-    if (state.photos.length >= 3) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      state.photos.push({ name: file.name, data: e.target.result });
-      renderPreviews();
-      document.getElementById("upload-status").textContent = `${state.photos.length} photo${state.photos.length > 1 ? "s" : ""} ready — will upload on submit`;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-function renderPreviews() {
-  document.getElementById("photo-previews").innerHTML = state.photos.map((p,i) =>
-    `<div class="thumb-wrap"><img class="photo-thumb" src="${p.data}"><button class="thumb-remove" onclick="removePhoto(${i})">×</button></div>`).join("");
-  document.getElementById("photo-area").style.display = state.photos.length >= 3 ? "none" : "block";
-}
-function removePhoto(i) {
-  state.photos.splice(i,1); renderPreviews();
-  document.getElementById("photo-area").style.display = "block";
-  document.getElementById("upload-status").textContent = state.photos.length ? `${state.photos.length} photo${state.photos.length>1?"s":""} ready` : "";
+function selectPhoto(val) {
+  state.photoTaken = val;
+  document.getElementById("btn-photo-yes").className = "type-btn" + (val === "yes" ? " selected-standard" : "");
+  document.getElementById("btn-photo-no").className  = "type-btn" + (val === "no"  ? " selected-exception" : "");
 }
 
 // Navigation
@@ -339,7 +326,7 @@ function updateReview() {
   document.getElementById("review-building").textContent = buildingVal.value || "—";
   document.getElementById("review-type").textContent = state.itemType || "—";
   document.getElementById("review-notes").textContent = document.getElementById("notes").value.trim() || "(no notes)";
-  document.getElementById("review-photos").textContent = state.photos.length ? `${state.photos.length} photo${state.photos.length>1?"s":""} attached` : "None";
+  document.getElementById("review-photos").textContent = state.photoTaken === "yes" ? "📷 Photo taken — upload to Drive later" : state.photoTaken === "no" ? "No photo" : "Not specified";
   const badge = document.getElementById("review-entry-badge");
   badge.textContent = state.entryType === "standard" ? "Standard" : "Exception";
   badge.className = "review-type-badge " + (state.entryType === "standard" ? "badge-standard" : "badge-exception");
@@ -367,7 +354,7 @@ async function submitForm() {
     deptOwner:     "",
     notes:         `[${state.entryType.toUpperCase()}] ${state.notes}`,
     auditor:       state.auditor,
-    photoUrl:      state.photos.length ? "(photos taken on device)" : ""
+    photoUrl:      state.photoTaken === "yes" ? "Photo taken — see Drive folder" : ""
   });
 
   try {
@@ -391,7 +378,7 @@ async function submitForm() {
 
 function resetForm() {
   const savedAuditor = document.getElementById("auditor").value;
-  state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor:savedAuditor, photos:[] };
+  state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor:savedAuditor, photoTaken:"" };
   searchInput.value = ""; buildingVal.value = ""; searchClear.style.display = "none";
   document.getElementById("location").value = "";
   document.getElementById("notes").value = "";
@@ -400,10 +387,8 @@ function resetForm() {
   document.getElementById("btn-exception").className = "type-btn";
   document.getElementById("notes-hint-box").innerHTML = "";
   document.getElementById("location-card").style.display = "none";
-  document.getElementById("photo-previews").innerHTML = "";
-  document.getElementById("photo-area").style.display = "block";
-  document.getElementById("photo-input").value = "";
-  document.getElementById("upload-status").textContent = "";
+  document.getElementById("btn-photo-yes").className = "type-btn";
+  document.getElementById("btn-photo-no").className = "type-btn";
   document.querySelectorAll(".field-error").forEach(e => e.classList.remove("show"));
   const btn = document.getElementById("submit-btn");
   btn.innerHTML = "Submit Entry"; btn.disabled = false;
