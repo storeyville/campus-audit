@@ -355,7 +355,7 @@ async function submitForm() {
   btn.innerHTML = '<span class="spinner"></span>Uploading…';
   btn.disabled = true;
 
-  const payload = {
+  const params = new URLSearchParams({
     building:      buildingVal.value,
     location:      state.location,
     itemType:      state.itemType,
@@ -367,17 +367,13 @@ async function submitForm() {
     deptOwner:     "",
     notes:         `[${state.entryType.toUpperCase()}] ${state.notes}`,
     auditor:       state.auditor,
-    photos: state.photos.map(p => ({
-      name: p.name,
-      data: p.data.split(",")[1],
-      mime: p.data.split(";")[0].split(":")[1]
-    }))
-  };
+    photoUrl:      state.photos.length ? "(photos taken on device)" : ""
+  });
 
   try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      body: JSON.stringify(payload)
+    const res = await fetch(`${API_URL}?${params.toString()}`, {
+      method: "GET",
+      redirect: "follow"
     });
     const json = await res.json();
     if (json.success) {
