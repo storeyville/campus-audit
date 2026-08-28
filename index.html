@@ -11,111 +11,46 @@
       --navy: #1B3A6B; --gold: #CFB87C; --white: #ffffff;
       --gray1: #f5f5f5; --gray2: #e0e0e0; --gray3: #999;
       --text: #222; --red: #c0392b; --green: #27ae60;
-      --orange: #e67e22;
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--gray1); color: var(--text);
-      min-height: 100vh; padding-bottom: 40px;
-    }
-    header {
-      background: var(--navy); color: var(--white);
-      padding: 14px 16px 12px; position: sticky; top: 0;
-      z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--gray1); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    header { background: var(--navy); color: var(--white); padding: 14px 16px 12px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
     header h1 { font-size: 17px; font-weight: 700; }
     header p { font-size: 12px; opacity: 0.75; margin-top: 2px; }
     .progress-bar { height: 3px; background: rgba(255,255,255,0.2); margin-top: 10px; border-radius: 2px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 0.3s ease; }
-
     .screen { display: none; padding: 16px; }
     .screen.active { display: block; }
-
     .card { background: var(--white); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-
     label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
     label .req { color: var(--red); margin-left: 2px; }
     label .hint { font-weight: 400; color: var(--gray3); font-size: 12px; display: block; margin-top: 1px; }
-
-    input[type="text"], input[type="search"], textarea {
-      width: 100%; padding: 11px 13px;
-      border: 1.5px solid var(--gray2); border-radius: 8px;
-      font-size: 16px; color: var(--text); background: var(--white);
-      appearance: none; -webkit-appearance: none; outline: none;
-      transition: border-color 0.2s;
-    }
+    input[type="text"], input[type="search"], textarea { width: 100%; padding: 11px 13px; border: 1.5px solid var(--gray2); border-radius: 8px; font-size: 16px; color: var(--text); background: var(--white); appearance: none; -webkit-appearance: none; outline: none; transition: border-color 0.2s; }
     input:focus, textarea:focus { border-color: var(--navy); }
     textarea { resize: none; line-height: 1.5; }
-
-    /* Searchable building picker */
     .search-wrapper { position: relative; }
-    .search-clear {
-      position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
-      background: none; border: none; font-size: 18px; color: var(--gray3);
-      cursor: pointer; padding: 4px; display: none;
-    }
-    .dropdown-list {
-      position: absolute; top: 100%; left: 0; right: 0;
-      background: var(--white); border: 1.5px solid var(--navy);
-      border-top: none; border-radius: 0 0 8px 8px;
-      max-height: 220px; overflow-y: auto; z-index: 200;
-      display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
+    .search-clear { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); background: none; border: none; font-size: 18px; color: var(--gray3); cursor: pointer; padding: 4px; display: none; }
+    .dropdown-list { position: absolute; top: 100%; left: 0; right: 0; background: var(--white); border: 1.5px solid var(--navy); border-top: none; border-radius: 0 0 8px 8px; max-height: 220px; overflow-y: auto; z-index: 200; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
     .dropdown-list.open { display: block; }
     .dropdown-item { padding: 11px 14px; font-size: 15px; cursor: pointer; border-bottom: 1px solid var(--gray1); }
     .dropdown-item:last-child { border-bottom: none; }
     .dropdown-item:active { background: var(--gray1); }
     .dropdown-item mark { background: #fff3cd; border-radius: 2px; font-style: normal; }
     .no-results { padding: 12px 14px; color: var(--gray3); font-size: 14px; }
-
-    /* Pill selectors */
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      padding: 8px 14px; border-radius: 20px; border: 1.5px solid var(--gray2);
-      font-size: 14px; cursor: pointer; background: var(--white);
-      transition: all 0.15s; user-select: none; -webkit-user-select: none;
-    }
+    .pill { padding: 8px 14px; border-radius: 20px; border: 1.5px solid var(--gray2); font-size: 14px; cursor: pointer; background: var(--white); transition: all 0.15s; user-select: none; -webkit-user-select: none; }
     .pill.selected { background: var(--navy); border-color: var(--navy); color: var(--white); font-weight: 600; }
-    .pill.standard.selected { background: var(--green); border-color: var(--green); }
-    .pill.exception.selected { background: var(--red); border-color: var(--red); }
-
-    /* Notes hint box */
-    .notes-hint {
-      background: #f0f4ff; border-left: 3px solid var(--navy);
-      border-radius: 0 8px 8px 0; padding: 10px 12px;
-      margin-bottom: 10px; font-size: 12px; color: #444; line-height: 1.6;
-    }
+    .notes-hint { background: #f0f4ff; border-left: 3px solid var(--navy); border-radius: 0 8px 8px 0; padding: 10px 12px; margin-bottom: 10px; font-size: 12px; color: #444; line-height: 1.6; }
     .notes-hint strong { color: var(--navy); display: block; margin-bottom: 4px; }
-
-    /* Photo */
-    .photo-area {
-      border: 2px dashed var(--gray2); border-radius: 10px;
-      padding: 20px; text-align: center; cursor: pointer;
-      position: relative;
-    }
-    .photo-area input[type="file"] {
-      position: absolute; inset: 0; opacity: 0; cursor: pointer;
-      width: 100%; height: 100%;
-    }
+    .photo-area { border: 2px dashed var(--gray2); border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; position: relative; }
+    .photo-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
     .photo-icon { font-size: 36px; margin-bottom: 6px; }
     .photo-area p { font-size: 14px; color: var(--gray3); }
     .photo-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .photo-thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gray2); }
     .thumb-wrap { position: relative; }
-    .thumb-remove {
-      position: absolute; top: -6px; right: -6px;
-      background: var(--red); color: white; border: none; border-radius: 50%;
-      width: 20px; height: 20px; font-size: 12px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    /* Entry type toggle — big buttons */
+    .thumb-remove { position: absolute; top: -6px; right: -6px; background: var(--red); color: white; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .type-btn {
-      padding: 16px 10px; border-radius: 12px; border: 2px solid var(--gray2);
-      background: var(--white); cursor: pointer; text-align: center;
-      transition: all 0.15s; user-select: none;
-    }
+    .type-btn { padding: 16px 10px; border-radius: 12px; border: 2px solid var(--gray2); background: var(--white); cursor: pointer; text-align: center; transition: all 0.15s; user-select: none; }
     .type-btn .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
     .type-btn .label { font-size: 14px; font-weight: 700; color: var(--text); display: block; }
     .type-btn .sub { font-size: 11px; color: var(--gray3); display: block; margin-top: 3px; line-height: 1.4; }
@@ -123,8 +58,6 @@
     .type-btn.selected-standard .label { color: var(--green); }
     .type-btn.selected-exception { background: #fdecea; border-color: var(--red); }
     .type-btn.selected-exception .label { color: var(--red); }
-
-    /* Nav */
     .nav-row { display: flex; gap: 10px; margin-top: 6px; }
     .btn { flex: 1; padding: 14px; border-radius: 10px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; }
     .btn:active { opacity: 0.8; }
@@ -132,44 +65,22 @@
     .btn-secondary { background: var(--gray2); color: var(--text); }
     .btn-success { background: var(--green); color: var(--white); }
     .btn-full { flex: none; width: 100%; }
-
     .step-label { font-size: 12px; color: var(--gray3); text-align: center; margin-bottom: 10px; }
-
-    /* Review card */
     .review-card { font-size: 13px; color: var(--gray3); line-height: 1.7; }
     .review-card strong { color: var(--navy); }
-    .review-type-badge {
-      display: inline-block; padding: 2px 10px; border-radius: 12px;
-      font-size: 12px; font-weight: 700; margin-left: 6px;
-    }
+    .review-type-badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-left: 6px; }
     .badge-standard { background: #e8f5e9; color: var(--green); }
     .badge-exception { background: #fdecea; color: var(--red); }
-
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: #333; color: white; padding: 12px 20px; border-radius: 24px;
-      font-size: 14px; z-index: 999; opacity: 0; transition: opacity 0.3s;
-      white-space: nowrap; pointer-events: none;
-    }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 20px; border-radius: 24px; font-size: 14px; z-index: 999; opacity: 0; transition: opacity 0.3s; white-space: nowrap; pointer-events: none; }
     .toast.show { opacity: 1; }
-
     .success-icon { font-size: 64px; text-align: center; margin: 20px 0 10px; }
     .success-msg { text-align: center; font-size: 18px; font-weight: 700; color: var(--navy); }
     .success-sub { text-align: center; font-size: 14px; color: var(--gray3); margin-top: 6px; }
-
-    .spinner {
-      display: inline-block; width: 18px; height: 18px;
-      border: 2px solid rgba(255,255,255,0.4); border-top-color: white;
-      border-radius: 50%; animation: spin 0.7s linear infinite;
-      vertical-align: middle; margin-right: 8px;
-    }
+    .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 8px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .field-error { color: var(--red); font-size: 12px; margin-top: 4px; display: none; }
     .field-error.show { display: block; }
-
-    .hidden { display: none; }
+    .upload-status { font-size: 12px; color: var(--gray3); margin-top: 6px; text-align: center; }
   </style>
 </head>
 <body>
@@ -180,10 +91,9 @@
   <div class="progress-bar"><div class="progress-fill" id="progress" style="width:25%"></div></div>
 </header>
 
-<!-- SCREEN 1: Building + Item Type + Entry Type -->
+<!-- SCREEN 1 -->
 <div class="screen active" id="screen-1">
   <div class="step-label">Step 1 of 3</div>
-
   <div class="card">
     <label>Building <span class="req">*</span></label>
     <div class="search-wrapper">
@@ -194,13 +104,11 @@
     <input type="hidden" id="building-value">
     <div class="field-error" id="building-error">Please select a building.</div>
   </div>
-
   <div class="card">
     <label>Item Type <span class="req">*</span></label>
     <div class="pills" id="pills-type"></div>
     <div class="field-error" id="type-error">Please select an item type.</div>
   </div>
-
   <div class="card">
     <label>Entry Type <span class="req">*</span>
       <span class="hint">Is this a typical example, or something that stands out?</span>
@@ -219,76 +127,65 @@
     </div>
     <div class="field-error" id="entry-type-error">Please select an entry type.</div>
   </div>
-
   <div class="nav-row">
     <button class="btn btn-primary" onclick="goTo(2)">Next →</button>
   </div>
 </div>
 
-<!-- SCREEN 2: Notes + Photo -->
+<!-- SCREEN 2 -->
 <div class="screen" id="screen-2">
   <div class="step-label">Step 2 of 3</div>
-
-  <!-- Exception only: location detail -->
   <div class="card" id="location-card" style="display:none;">
     <label>Specific Location
-      <span class="hint">Where exactly is this exception? e.g. 2nd floor hallway, east entrance</span>
+      <span class="hint">Where exactly? e.g. 2nd floor hallway, east entrance</span>
     </label>
     <input type="text" id="location" placeholder="Where is this item?">
   </div>
-
   <div class="card">
-    <label>Notes
-      <span class="hint" id="notes-hint-label">Optional but helpful</span>
-    </label>
+    <label>Notes <span class="hint" id="notes-hint-label">Optional but helpful</span></label>
     <div class="notes-hint" id="notes-hint-box"></div>
     <textarea id="notes" rows="4" placeholder=""></textarea>
   </div>
-
   <div class="card">
-    <label>Photo <span class="hint">Recommended — tap to shoot or choose from library</span></label>
+    <label>Photo <span class="hint">Up to 3 — uploaded directly to Google Drive</span></label>
     <div class="photo-area" id="photo-area">
       <input type="file" id="photo-input" accept="image/*" multiple capture="environment" onchange="handlePhotos(this)">
       <div class="photo-icon">📷</div>
-      <p>Tap to take a photo</p>
+      <p>Tap to take a photo or choose from library</p>
     </div>
     <div class="photo-previews" id="photo-previews"></div>
+    <div class="upload-status" id="upload-status"></div>
   </div>
-
   <div class="card" style="background:var(--gray1);border:1px solid var(--gray2);">
     <label>Your Name <span class="hint">Optional</span></label>
     <input type="text" id="auditor" placeholder="First name or initials">
   </div>
-
   <div class="nav-row">
     <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
     <button class="btn btn-primary" onclick="goTo(3)">Review →</button>
   </div>
 </div>
 
-<!-- SCREEN 3: Review + Submit -->
+<!-- SCREEN 3 -->
 <div class="screen" id="screen-3">
   <div class="step-label">Step 3 of 3</div>
-
   <div class="card">
     <div class="review-card">
-      <strong>Building</strong><br>
-      <span id="review-building">—</span><br><br>
+      <strong>Building</strong><br><span id="review-building">—</span><br><br>
       <strong>Item Type</strong><br>
       <span id="review-type">—</span>
       <span class="review-type-badge" id="review-entry-badge"></span><br><br>
-      <strong>Notes</strong><br>
-      <span id="review-notes" style="font-style:italic;">—</span>
+      <strong>Photos</strong><br><span id="review-photos">None</span><br><br>
+      <strong>Notes</strong><br><span id="review-notes" style="font-style:italic;">—</span>
     </div>
   </div>
-
   <div class="nav-row">
     <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
     <button class="btn btn-success" id="submit-btn" onclick="submitForm()">Submit Entry</button>
   </div>
 </div>
 
-<!-- SCREEN 4: Success -->
+<!-- SCREEN 4 -->
 <div class="screen" id="screen-4">
   <div class="success-icon">✅</div>
   <div class="success-msg">Entry logged!</div>
@@ -303,45 +200,13 @@
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxmacONPeabAM535OGUqhkqlENf1sTS9Qs5zrWf_OziG2mKqaRlUuKjbX2fA4nZ4fCx/exec";
 
-const BUILDINGS = [
-  "Alumni Hall","Art Building","Austin Auditorium","Batte Fine Arts Center",
-  "Beam Hall","Belk Hall","Bennett (Watson Village)","Bridges Building",
-  "Burnside Dalton Woodall Sports Medicine Center","Burris Hall","Business Building",
-  "Byrum Hall","CM Black","Cannon Athletic Complex / Cuddy Arena","Cannon Hall",
-  "Campus Entrance","Campus Lake & Picnic Pavilion","Campus Safety",
-  "Coleman","Community House","Cooper Hall","Crowder Welcome Center",
-  "Efird Building","Elm Promenade","Ethel K. Smith (EKS) Library",
-  "Founders Field / Irwin Belk Stadium","Goodman Campus Service Center",
-  "Graham Gill Field / Irwin Belk Track","Haskins Building","Hayes Building",
-  "Hendricks (Watson Village)","Hinson Fine Arts Museum","Hitting Facility",
-  "Holbert (Watson Village)","Holbrook Health Center","Hucks Softball Fieldhouse",
-  "Intramural Field","J.E. Drew Fountain","Julia's Community",
-  "Judy Love Talley Fountain","Klondike","LaVerne Banquet Hall",
-  "Laney (Watson Village)","Levine College of Health Sciences",
-  "Lowery (Watson Village)","McIntyre (Watson Village)","McGee Health & Wellness Center",
-  "McGee Promenade","Parking Lots / Roads","PawPost",
-  "Plyler-Griffin Athletic Center","Ron Christopher Stadium / Plyler Field",
-  "Rushing Hall","Sherwood Hall","Smith Science Center","Soccer Complex",
-  "Stegall Hall","Talley Agriculture Pavilion","Tennis Courts","The Boneyard Disc Golf Course",
-  "The Gate","The Quad","Tucker Hall","W.T. Harris Dining Hall",
-  "Welborn (Watson Village)","Wilson East","Wingate Baptist Church",
-  "Young International House","Amphitheater","Beach Volleyball","Braswell Park",
-  "Other / Grounds"
-];
+const BUILDINGS = ["Alumni Hall","Art Building","Austin Auditorium","Batte Fine Arts Center","Beam Hall","Belk Hall","Bennett (Watson Village)","Bridges Building","Burnside Dalton Woodall Sports Medicine Center","Burris Hall","Business Building","Byrum Hall","CM Black","Cannon Athletic Complex / Cuddy Arena","Cannon Hall","Campus Entrance","Campus Lake & Picnic Pavilion","Campus Safety","Coleman","Community House","Cooper Hall","Crowder Welcome Center","Efird Building","Elm Promenade","Ethel K. Smith (EKS) Library","Founders Field / Irwin Belk Stadium","Goodman Campus Service Center","Graham Gill Field / Irwin Belk Track","Haskins Building","Hayes Building","Hendricks (Watson Village)","Hinson Fine Arts Museum","Hitting Facility","Holbert (Watson Village)","Holbrook Health Center","Hucks Softball Fieldhouse","Intramural Field","J.E. Drew Fountain","Julia's Community","Judy Love Talley Fountain","Klondike","LaVerne Banquet Hall","Laney (Watson Village)","Levine College of Health Sciences","Lowery (Watson Village)","McIntyre (Watson Village)","McGee Health & Wellness Center","McGee Promenade","Parking Lots / Roads","PawPost","Plyler-Griffin Athletic Center","Ron Christopher Stadium / Plyler Field","Rushing Hall","Sherwood Hall","Smith Science Center","Soccer Complex","Stegall Hall","Talley Agriculture Pavilion","Tennis Courts","The Boneyard Disc Golf Course","The Gate","The Quad","Tucker Hall","W.T. Harris Dining Hall","Welborn (Watson Village)","Wilson East","Wingate Baptist Church","Young International House","Amphitheater","Beach Volleyball","Braswell Park","Other / Grounds"];
 
-const ITEM_TYPES = [
-  "Building ID Sign","Exterior Monument Sign","Entrance / Door Sign",
-  "Office / Suite Sign","Department ID Sign","Wayfinding / Directional",
-  "Parking Sign","Banner / Flag","Interior Graphic","Donor Recognition Display",
-  "Athletic Signage","Digital Display / TV","Kiosk","Window Graphic",
-  "Floor / Ground Graphic","Scoreboard","Menu Board",
-  "Event Signage (semi-permanent)","Other"
-];
+const ITEM_TYPES = ["Building ID Sign","Exterior Monument Sign","Entrance / Door Sign","Office / Suite Sign","Department ID Sign","Wayfinding / Directional","Parking Sign","Banner / Flag","Interior Graphic","Donor Recognition Display","Athletic Signage","Digital Display / TV","Kiosk","Window Graphic","Floor / Ground Graphic","Scoreboard","Menu Board","Event Signage (semi-permanent)","Other"];
 
 const NOTES_HINTS = {
   standard: {
     default: "Good things to note: approximate quantity, general condition, any branding observations.\nExample: \"~12 office signs throughout, consistent, current logo, good condition.\"",
-    "Building ID Sign": "Example: \"Main building ID sign at primary entrance, current logo and typography, good condition.\"",
     "Office / Suite Sign": "Example: \"~20 office signs throughout building, consistent style, current branding, good condition.\"",
     "Wayfinding / Directional": "Example: \"Wayfinding signs at each floor landing, consistent, readable, current branding.\"",
     "Digital Display / TV": "Example: \"2 TVs in lobby showing current content, good condition, properly branded.\"",
@@ -349,7 +214,6 @@ const NOTES_HINTS = {
   },
   exception: {
     default: "Describe what's wrong and where exactly it is.\nExample: \"Faded sign, old logo, east hallway near Room 212.\"",
-    "Building ID Sign": "Example: \"Old logo on south entrance sign, faded and peeling, needs replacement.\"",
     "Office / Suite Sign": "Example: \"Missing sign on Room 114 door, suite 200 has outdated department name.\"",
     "Wayfinding / Directional": "Example: \"Arrow pointing wrong direction at 2nd floor elevator, confusing for visitors.\"",
     "Digital Display / TV": "Example: \"TV in main lobby showing Windows desktop, not running branded content.\"",
@@ -357,13 +221,10 @@ const NOTES_HINTS = {
   }
 };
 
-let state = {
-  building: "", itemType: "", entryType: "",
-  location: "", notes: "", auditor: "", photos: []
-};
+let state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor:"", photos:[] };
 let currentScreen = 1;
 
-// ── Building search ──────────────────────────────────────────────────────────
+// Building search
 const searchInput = document.getElementById("building-search");
 const searchClear = document.getElementById("search-clear");
 const dropdown    = document.getElementById("building-dropdown");
@@ -382,33 +243,26 @@ searchInput.addEventListener("input", () => {
 searchInput.addEventListener("blur", () => setTimeout(() => dropdown.classList.remove("open"), 200));
 
 function selectBuilding(name) {
-  buildingVal.value = name;
-  searchInput.value = name;
-  searchClear.style.display = "flex";
-  dropdown.classList.remove("open");
+  buildingVal.value = name; searchInput.value = name;
+  searchClear.style.display = "flex"; dropdown.classList.remove("open");
   document.getElementById("building-error").classList.remove("show");
 }
 function clearBuildingSearch() {
   searchInput.value = ""; buildingVal.value = "";
-  searchClear.style.display = "none"; dropdown.classList.remove("open");
-  searchInput.focus();
+  searchClear.style.display = "none"; dropdown.classList.remove("open"); searchInput.focus();
 }
 
-// ── Item type pills ──────────────────────────────────────────────────────────
-const pillContainer = document.getElementById("pills-type");
-pillContainer.innerHTML = ITEM_TYPES.map(t =>
-  `<div class="pill" data-value="${t}" onclick="selectType(this)">${t}</div>`
-).join("");
+// Item type pills
+document.getElementById("pills-type").innerHTML = ITEM_TYPES.map(t =>
+  `<div class="pill" data-value="${t}" onclick="selectType(this)">${t}</div>`).join("");
 
 function selectType(el) {
   document.querySelectorAll("#pills-type .pill").forEach(p => p.classList.remove("selected"));
-  el.classList.add("selected");
-  state.itemType = el.dataset.value;
+  el.classList.add("selected"); state.itemType = el.dataset.value;
   document.getElementById("type-error").classList.remove("show");
   updateNotesHint();
 }
 
-// ── Entry type ───────────────────────────────────────────────────────────────
 function selectEntryType(type) {
   state.entryType = type;
   document.getElementById("btn-standard").className = "type-btn" + (type === "standard" ? " selected-standard" : "");
@@ -421,31 +275,38 @@ function updateNotesHint() {
   if (!state.entryType) return;
   const hints = NOTES_HINTS[state.entryType];
   const hint = hints[state.itemType] || hints.default;
-  document.getElementById("notes-hint-box").innerHTML = `<strong>What to include in notes:</strong>${hint.replace(/\n/g, "<br>")}`;
+  document.getElementById("notes-hint-box").innerHTML = `<strong>What to include in notes:</strong>${hint.replace(/\n/g,"<br>")}`;
   document.getElementById("notes-hint-label").textContent = state.entryType === "exception" ? "Describe what's wrong and where" : "Optional but helpful";
   document.getElementById("location-card").style.display = state.entryType === "exception" ? "block" : "none";
 }
 
-// ── Photos ───────────────────────────────────────────────────────────────────
+// Photos — stored as base64
 function handlePhotos(input) {
   Array.from(input.files).slice(0, 3 - state.photos.length).forEach(file => {
     if (state.photos.length >= 3) return;
     const reader = new FileReader();
-    reader.onload = e => { state.photos.push({ name: file.name, data: e.target.result }); renderPreviews(); };
+    reader.onload = e => {
+      state.photos.push({ name: file.name, data: e.target.result });
+      renderPreviews();
+      document.getElementById("upload-status").textContent = `${state.photos.length} photo${state.photos.length > 1 ? "s" : ""} ready — will upload on submit`;
+    };
     reader.readAsDataURL(file);
   });
 }
 function renderPreviews() {
-  document.getElementById("photo-previews").innerHTML = state.photos.map((p, i) =>
-    `<div class="thumb-wrap"><img class="photo-thumb" src="${p.data}"><button class="thumb-remove" onclick="removePhoto(${i})">×</button></div>`
-  ).join("");
+  document.getElementById("photo-previews").innerHTML = state.photos.map((p,i) =>
+    `<div class="thumb-wrap"><img class="photo-thumb" src="${p.data}"><button class="thumb-remove" onclick="removePhoto(${i})">×</button></div>`).join("");
   document.getElementById("photo-area").style.display = state.photos.length >= 3 ? "none" : "block";
 }
-function removePhoto(i) { state.photos.splice(i, 1); renderPreviews(); document.getElementById("photo-area").style.display = "block"; }
+function removePhoto(i) {
+  state.photos.splice(i,1); renderPreviews();
+  document.getElementById("photo-area").style.display = "block";
+  document.getElementById("upload-status").textContent = state.photos.length ? `${state.photos.length} photo${state.photos.length>1?"s":""} ready` : "";
+}
 
-// ── Navigation ───────────────────────────────────────────────────────────────
+// Navigation
 const LABELS = ["","Location & Type","Notes & Photo","Review"];
-const PROG   = [0, 25, 60, 90, 100];
+const PROG   = [0,25,60,90,100];
 
 function goTo(n) {
   if (n > currentScreen && !validate(currentScreen)) return;
@@ -459,7 +320,7 @@ function goTo(n) {
   document.getElementById(`screen-${n}`).classList.add("active");
   document.getElementById("screen-label").textContent = LABELS[n] || "";
   document.getElementById("progress").style.width = PROG[n] + "%";
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
   if (n === 3) updateReview();
 }
 
@@ -478,57 +339,64 @@ function updateReview() {
   document.getElementById("review-building").textContent = buildingVal.value || "—";
   document.getElementById("review-type").textContent = state.itemType || "—";
   document.getElementById("review-notes").textContent = document.getElementById("notes").value.trim() || "(no notes)";
+  document.getElementById("review-photos").textContent = state.photos.length ? `${state.photos.length} photo${state.photos.length>1?"s":""} attached` : "None";
   const badge = document.getElementById("review-entry-badge");
   badge.textContent = state.entryType === "standard" ? "Standard" : "Exception";
   badge.className = "review-type-badge " + (state.entryType === "standard" ? "badge-standard" : "badge-exception");
 }
 
-// ── Submit ───────────────────────────────────────────────────────────────────
+// Submit — POST with photos as base64
 async function submitForm() {
   state.location = document.getElementById("location").value.trim();
   state.notes    = document.getElementById("notes").value.trim();
   state.auditor  = document.getElementById("auditor").value.trim();
 
   const btn = document.getElementById("submit-btn");
-  btn.innerHTML = '<span class="spinner"></span>Submitting…';
+  btn.innerHTML = '<span class="spinner"></span>Uploading…';
   btn.disabled = true;
 
-  const params = new URLSearchParams({
-    building:     buildingVal.value,
-    location:     state.location,
-    itemType:     state.itemType,
-    description:  state.entryType === "standard" ? "Standard entry" : "Exception",
-    condition:    "",
-    brandStatus:  "",
+  const payload = {
+    building:      buildingVal.value,
+    location:      state.location,
+    itemType:      state.itemType,
+    description:   state.entryType === "standard" ? "Standard entry" : "Exception",
+    condition:     "",
+    brandStatus:   "",
     brandingIssue: "",
-    priority:     state.entryType === "exception" ? "High" : "",
-    deptOwner:    "",
-    notes:        `[${state.entryType.toUpperCase()}] ${state.notes}`,
-    auditor:      state.auditor,
-    photoUrl:     state.photos.length ? "(photos taken)" : ""
-  });
+    priority:      state.entryType === "exception" ? "High" : "",
+    deptOwner:     "",
+    notes:         `[${state.entryType.toUpperCase()}] ${state.notes}`,
+    auditor:       state.auditor,
+    photos: state.photos.map(p => ({
+      name: p.name,
+      data: p.data.split(",")[1],
+      mime: p.data.split(";")[0].split(":")[1]
+    }))
+  };
 
   try {
-    const res = await fetch(`${API_URL}?${params.toString()}`, { method: "GET", redirect: "follow" });
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
     const json = await res.json();
     if (json.success) {
-      document.getElementById("success-detail").textContent = `${buildingVal.value} · ${state.itemType} · ${state.entryType}`;
+      document.getElementById("success-detail").textContent = `${buildingVal.value} · ${state.itemType} · ${state.entryType}${json.photoLinks ? " · " + json.photoLinks.length + " photo(s) saved" : ""}`;
       goTo(4);
       document.getElementById("progress").style.width = "100%";
       document.getElementById("screen-label").textContent = "Done";
     } else throw new Error(json.error);
   } catch(err) {
     showToast("Submission failed — check your connection");
+    console.error(err);
     btn.innerHTML = "Submit Entry"; btn.disabled = false;
   }
 }
 
-// ── Reset ────────────────────────────────────────────────────────────────────
 function resetForm() {
   const savedAuditor = document.getElementById("auditor").value;
-  state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor: savedAuditor, photos:[] };
-  searchInput.value = ""; buildingVal.value = "";
-  searchClear.style.display = "none";
+  state = { building:"", itemType:"", entryType:"", location:"", notes:"", auditor:savedAuditor, photos:[] };
+  searchInput.value = ""; buildingVal.value = ""; searchClear.style.display = "none";
   document.getElementById("location").value = "";
   document.getElementById("notes").value = "";
   document.querySelectorAll(".pill").forEach(p => p.classList.remove("selected"));
@@ -539,6 +407,7 @@ function resetForm() {
   document.getElementById("photo-previews").innerHTML = "";
   document.getElementById("photo-area").style.display = "block";
   document.getElementById("photo-input").value = "";
+  document.getElementById("upload-status").textContent = "";
   document.querySelectorAll(".field-error").forEach(e => e.classList.remove("show"));
   const btn = document.getElementById("submit-btn");
   btn.innerHTML = "Submit Entry"; btn.disabled = false;
